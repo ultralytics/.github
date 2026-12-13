@@ -39,7 +39,7 @@ Ultralytics software and AI models are separately available under a commercial [
 
 ## 📬 Contact
 
-For reporting bugs or suggesting new features, please use the [GitHub Issues](https://github.com/ultralytics/.github/issues) section of the relevant repository. For discussions, questions, or sharing your projects and experiences, join our active [Discord community](https://discord.com/invite/ultralytics). You can also explore various [AI solutions](https://www.ultralytics.com/solutions) developed using Ultralytics tools on our website.
+For reporting bugs or suggesting new features, please use the GitHub Issues section of the relevant [Ultralytics repository](https://github.com/ultralytics). For discussions, questions, or sharing your projects and experiences, join our active [Discord community](https://discord.com/invite/ultralytics). You can also explore various [AI solutions](https://www.ultralytics.com/solutions) developed using Ultralytics tools on our website.
 
 <br>
 <div align="center">
