@@ -1,9 +1,5 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
-This repository (AGPL-3.0) is GitHub's special `.github` repository for the Ultralytics org. It holds the org profile page and the default community-health files — issue and pull request templates, code of conduct, security policy, and funding — that every Ultralytics repository without its own copy inherits.
-
 ## Core Principles (CRITICAL)
 
 **Less is more. The simplest solution is the best solution.** The action hierarchy for every change: **Delete > Replace > Add**.
@@ -30,23 +26,23 @@ After opening a PR:
 
 ## Commands
 
-This repo ships config, templates, and docs — not code. There is no package, no build, no test suite, and no local lint step to run.
+No code, package, build, or tests. The only check is Ultralytics Actions (`.github/workflows/format.yml`, `python: false`): Prettier for YAML/JSON/Markdown, codespell, and Lychee links. Issue forms and the org profile render only on GitHub; there is no local preview.
 
-- Formatting and spelling are applied in CI, not locally: `.github/workflows/format.yml` (Ultralytics Actions) runs prettier over YAML/JSON/Markdown, codespell over spelling, and pushes a fixup commit to the PR branch on open/synchronize. `git pull --rebase` after it runs.
-- Issue-template forms and the org profile only render on GitHub — there is no local preview command; open a PR to see them.
+## Where to look
 
-## Architecture
+GitHub's special [`.github` repository](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file) for the `ultralytics` org.
 
-This is GitHub's special [`.github` repository](https://docs.github.com/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file) for the `ultralytics` org. It contains no source code — only the org profile, default community-health files, issue/PR templates, and CI config. The community-health files and templates are org-wide defaults: any org repo that does not define its own copy inherits them, so editing them can affect every repository in the org. The workflows and `profile/README.md` apply to this repo only.
-
-- `profile/README.md` renders as the public org landing page at github.com/ultralytics.
-- `.github/ISSUE_TEMPLATE/` holds the default issue forms (`bug-report.yml`, `feature-request.yml`, `question.yml`) plus `config.yml`, which sets `blank_issues_enabled: true` and the docs/forum/Discord/discussions contact links.
-- `PULL_REQUEST_TEMPLATE.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, and `FUNDING.yml` are default community-health files inherited by org repos lacking their own. `LICENSE` (AGPL-3.0) and `README.md` are this repo's own and are not inherited.
-- The workflows are `.github/workflows/format.yml` (Ultralytics Actions on issue/PR events: prettier for YAML/JSON/Markdown/CSS, codespell, Lychee link checks, and AI-generated labels/summaries via `OPENAI_API_KEY`) and `.github/workflows/cla.yml` (Ultralytics CLA check on PRs). CodeQL also runs on pushes and PRs through the org's default code-scanning setup (no workflow file here), so PRs show Actions, CLA, and CodeQL checks.
+- Org landing page at github.com/ultralytics → `profile/README.md`.
+- Org-wide default issue forms → `.github/ISSUE_TEMPLATE/` (`bug-report.yml`, `feature-request.yml`, `question.yml`; `config.yml` sets `blank_issues_enabled: true` and the docs/forum/Discord/discussions contact links).
+- Org-wide default community-health files → `PULL_REQUEST_TEMPLATE.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `FUNDING.yml`.
+- This repo only, not inherited → `README.md`, `LICENSE`, `.github/workflows/format.yml`, `.github/workflows/cla.yml`. CodeQL runs through the org's default code-scanning setup (no workflow file).
 
 ## Conventions
 
-- License headers: every YAML file opens with `# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license`. Ultralytics Actions adds and maintains these — don't add or revert them manually. Markdown files (README, health docs, this file) carry no header.
-- Issue templates are GitHub [issue forms](https://docs.github.com/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms) (YAML schema), not classic Markdown templates; edit the `body:` fields, keep valid form syntax.
-- Formatting is bot-owned: when Ultralytics Actions reformats or fixes spelling it pushes a commit to the PR branch (Markdown/YAML-only PRs often need none), so `git pull --rebase` after its run; its prettier output can differ from a local prettier run.
-- No versioning or release process — nothing is published from this repo; changes take effect the moment they merge to `main`.
+- Issue templates are GitHub [issue forms](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms) (YAML schema), not Markdown templates; keep valid form syntax.
+- Ultralytics Actions adds the `# Ultralytics 🚀 AGPL-3.0 License` header to YAML files and pushes formatting fixes to PRs; Markdown files carry no header. Don't add headers by hand.
+
+## Pitfalls
+
+- Every org repo without its own copy inherits the templates and health files, so an edit here changes every such repository the moment it merges. No versioning or release.
+- Profile and README links and claims are public org-wide copy: verify every URL, anchor, and fact before changing them.

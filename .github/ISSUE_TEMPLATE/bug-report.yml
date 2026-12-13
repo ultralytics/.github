@@ -73,7 +73,7 @@ body:
     attributes:
       label: Minimal reproducible example
       description: >
-        Provide the smallest possible code/config snippet and steps to reproduce. See our [guide](https://docs.ultralytics.com/help/minimum_reproducible_example) for tips.
+        Provide the smallest possible code/config snippet and steps to reproduce. See our [guide](https://docs.ultralytics.com/help/minimum-reproducible-example) for tips.
       placeholder: |
         ```python
         # Code or commands here
