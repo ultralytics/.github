@@ -26,7 +26,7 @@ After opening a PR:
 
 ## Commands
 
-No code, package, build, or tests. The only check is Ultralytics Actions (`.github/workflows/format.yml`, `python: false`): Prettier for YAML/JSON/Markdown, codespell, and Lychee links. Issue forms and the org profile render only on GitHub; there is no local preview.
+No code, package, build, or tests. Ultralytics Actions (`.github/workflows/format.yml`, `python: false`) runs Prettier for YAML/JSON/Markdown, codespell, and Lychee links; CLA and CodeQL checks also run on PRs. Issue forms and the org profile render only on GitHub; there is no local preview.
 
 ## Where to look
 
